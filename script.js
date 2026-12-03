@@ -203,25 +203,29 @@
   /* -------- preloader → hero intro -------- */
   const pre = $('.pre'), count = $('.pre__count'), pline = $('.pre__line i');
   const heroImg = $('.hero__media img');
-  const prog = { v: 0 }; let loaded = false, started = false;
-  const markLoaded = () => { loaded = true; };
+  let loaded = false, loadedAt = 0, started = false, v = 0;
+  const t0 = performance.now();
+  const markLoaded = () => { if (!loaded) { loaded = true; loadedAt = performance.now(); } };
   if (heroImg.complete && heroImg.naturalWidth) markLoaded(); else { heroImg.addEventListener('load', markLoaded); heroImg.addEventListener('error', markLoaded); }
   setTimeout(markLoaded, 2500);
+  // Time-based, so a throttled frame rate can never stretch the preloader.
   const tick = () => {
-    const target = loaded ? 100 : 86;
-    prog.v += (target - prog.v) * (loaded ? .14 : .035);
-    if (loaded && prog.v > 99.4) prog.v = 100;
-    count.textContent = String(Math.round(prog.v)).padStart(3, '0');
-    pline.style.transform = `scaleX(${(prog.v / 100).toFixed(3)})`;
-    if (prog.v === 100 && !started) { started = true; gsap.ticker.remove(tick); finishPre(); }
+    const now = performance.now();
+    const base = Math.min(86, (now - t0) / 900 * 86);
+    v = loaded ? Math.max(v, base + (100 - base) * Math.min(1, (now - Math.max(loadedAt, t0 + 700)) / 380)) : base;
+    if (loaded && now - t0 > 700 && v >= 99.5) v = 100;
+    count.textContent = String(Math.round(Math.max(0, v))).padStart(3, '0');
+    pline.style.transform = `scaleX(${(Math.max(0, v) / 100).toFixed(3)})`;
+    if (v === 100 && !started) { started = true; gsap.ticker.remove(tick); finishPre(); }
   };
   lenis && lenis.stop();
   gsap.ticker.add(tick);
 
   function finishPre() {
-    const tl = gsap.timeline({ onComplete: () => { pre.hidden = true; lenis && lenis.start(); ScrollTrigger.refresh(); } });
+    const tl = gsap.timeline({ onComplete: () => ScrollTrigger.refresh() });
     tl.to('.pre__inner', { opacity: 0, y: -10, duration: .4, ease: 'power2.in' })
       .to(pre, { clipPath: 'inset(0 0 100% 0)', duration: 1.1, ease: 'expo.inOut' }, '-=.05')
+      .add(() => { pre.hidden = true; lenis && lenis.start(); })
       .add(intro(), '-=.75');
   }
   function intro() {
