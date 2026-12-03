@@ -2,24 +2,27 @@
 
 KERF is a fictional brand concept. Every product image on the site is an **original 3D render** made for this project with procedurally modelled Three.js scenes (no photographs, no third-party models, no real brand marks). There is no stock imagery.
 
+Most images ship at two widths (`name.webp` full size, `name-<width>.webp` for smaller screens via `srcset`).
+
 | File (assets/img) | Size (px) | Description | Section |
 |---|---|---|---|
-| hero-tower(.webp / -1200) | 2400×1600 / 1200w | KRF-01 concept tower, three-quarter view, glass side panel | Hero |
-| cat-systems (-700) | 1200×1800 | Tower front elevation | Range: Systems |
-| cat-components (-1000) | 1800×1200 | Top-down flat-lay: graphics card, memory, CPU, fan, M.2 SSD | Range: Components |
-| cat-peripherals (-1200) | 2400×1000 | KRF-K1 keyboard and mouse | Range: Peripherals |
-| cat-displays (-1000) | 2000×1250 | KRF-D27 display, front | Range: Displays |
-| cat-smart (-800) | 1400×1400 | Fabric speaker and aluminium hub | Range: Smart devices |
-| feat-tower (-800) | 1600×2000 | Tower close three-quarter | Featured |
-| feat-keyboard (-1000) | 2000×1200 | Keyboard close angle | Featured |
-| feat-display (-1000) | 2000×1300 | Display turned to show profile | Featured |
+| hero (-1280) | 2400×1350 | KRF-01 concept tower, three-quarter view, glass side panel, cut-line floor | Hero (desktop/tablet) |
+| hero-m (-720) | 1080×2160 | Same tower framed for portrait phones | Hero (≤760px) |
+| ch-systems (-1000) | 2000×1250 | Tower off-centre with rim light | Range: Systems |
+| ch-components (-1000) | 2000×1250 | Top-down flat-lay: graphics card, memory, CPU, fan, M.2 SSD | Range: Components |
+| ch-peripherals (-1000) | 2000×1250 | KRF-K1 keyboard and mouse, low angle | Range: Peripherals |
+| ch-displays (-1000) | 2000×1250 | KRF-D27 display on a desk | Range: Displays |
+| ch-smart (-1000) | 2000×1250 | Speaker and hub on a plinth | Range: Smart devices |
+| study-{tower,keyboard,display} (-800) | 1600×2000 | Portrait product studies | Studies |
 | explode-{chassis,glass,board,cooler,gpu,psu} (-800) | 1600×1600, transparent | Same camera, one assembly per layer | Inside: exploded view |
-| macro-{aluminium,keycap,pcb,fins} (-600) | 1200×1200 | Material close-ups | Inside: materials |
+| mat-{aluminium,keycap,pcb,fins} (-1280) | 2400×1350 | Material macro shots | Materials |
+| perf (-1280) | 2400×1350 | Tower interior, dark, lit cooling path | Performance |
 | setup-studio / setup-night (-1200) | 2400×1350 | Same desk, daylight and night lighting | Setup |
+| final (-1280) | 2400×1350 | Dark tower silhouette for the enquiry backdrop | Enquire |
 | assets/og.jpg | 1200×630 | Social preview built from the hero render | Meta |
 | assets/favicon.svg | vector | Brand mark | Meta |
 
-The airflow diagram and brand mark are inline SVG drawn for this project.
+The airflow diagram, hotspot markers and brand mark are inline SVG/CSS drawn for this project.
 
 ## Third-party code and fonts
 | Item | Source | Licence |
